@@ -1,0 +1,111 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Outfit', system-ui, sans-serif;
+    --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background-color: #020617;
+    color: #f1f5f9;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@keyframes easeFadeIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.97) translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes easeFadeBackdrop {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes neonFiveSecondGlow {
+  0% {
+    box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.25), 0 0 16px rgba(6, 182, 212, 0.15);
+    border-color: rgba(34, 211, 238, 0.35);
+  }
+  35% {
+    box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.85), 0 0 42px rgba(6, 182, 212, 0.55), 0 0 80px rgba(56, 189, 248, 0.25);
+    border-color: rgba(34, 211, 238, 0.9);
+  }
+  70% {
+    box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.7), 0 0 36px rgba(99, 102, 241, 0.45), 0 0 64px rgba(34, 211, 238, 0.25);
+    border-color: rgba(129, 140, 248, 0.8);
+  }
+  100% {
+    box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.4), 0 0 24px rgba(6, 182, 212, 0.2);
+    border-color: rgba(34, 211, 238, 0.45);
+  }
+}
+
+@keyframes canonShockwave {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.35);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.65);
+  }
+}
+
+.animate-ease-fade-in {
+  animation: easeFadeIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-ease-backdrop {
+  animation: easeFadeBackdrop 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-neon-5s {
+  animation: neonFiveSecondGlow 5s ease-in-out forwards;
+}
+
+.animate-canon-ring {
+  animation: canonShockwave 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ease-fade-in,
+  .animate-ease-backdrop,
+  .animate-neon-5s,
+  .animate-canon-ring {
+    animation: none !important;
+  }
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
